@@ -8,9 +8,9 @@ Utility functions and constants usable in various circumstances.
     levels below page (i.e. region, line, word, glyph) between relative coordinates
     w.r.t. a corresponding image and absolute coordinates w.r.t. the top-level image.
     This includes rotation and offset correction, based on affine transformations.
-    (Used by :py:class:`ocrd.workspace.Workspace` methods
-    :py:meth:`ocrd.workspace.Workspace.image_from_page` and
-    :py:meth:`ocrd.workspace.Workspace.image_from_segment`.)
+    (Used by
+    :py:meth:`image_from_page` and
+    :py:meth:`image_from_segment`.)
 
 * :py:func:`rotate_coordinates`,
   :py:func:`scale_coordinates`,
@@ -22,9 +22,9 @@ Utility functions and constants usable in various circumstances.
     and offset correction of coordinates, or apply them to a set of points. They can be
     used to pass down the coordinate system along with images (both invariably sharing
     the same operations context) when traversing the element hierarchy top to bottom.
-    (Used by :py:class:`ocrd.workspace.Workspace` methods
-    :py:meth:`ocrd.workspace.Workspace.image_from_page` and
-    :py:meth:`ocrd.workspace.Workspace.image_from_segment`.)
+    (Used by
+    :py:meth:`image_from_page` and
+    :py:meth:`image_from_segment`.)
 
 * :py:func:`rotate_image`,
   :py:func:`crop_image`,
@@ -37,6 +37,18 @@ Utility functions and constants usable in various circumstances.
   :py:func:`polygon_mask`
 
     These functions apply polygon masks to `PIL.Image` objects.
+
+* :py:func:`image_from_filename`
+
+    Instantiates an `PIL.Image` from a file reliably.
+
+* :py:func:`image_from_page`,
+  :py:func:`image_from_segment`
+
+    Backend functions for the :py:class:`ocrd.workspace.Workspace` methods
+    :py:meth:`ocrd.workspace.Workspace.image_from_page` and
+    :py:meth:`ocrd.workspace.Workspace.image_from_segment`,
+    but independent of the workspace/METS filename resolution.
 
 * :py:func:`xywh_from_points`,
   :py:func:`points_from_xywh`,
@@ -139,7 +151,10 @@ from .image import (
     coordinates_for_segment,
     coordinates_of_segment,
     crop_image,
+    image_from_page,
+    image_from_filename,
     image_from_polygon,
+    image_from_segment,
     points_from_bbox,
     points_from_polygon,
     points_from_x0y0x1y1,
